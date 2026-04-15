@@ -1,0 +1,5 @@
+/.claude
+/.venv
+/example
+/books/*
+!/books/TEST
