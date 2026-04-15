@@ -6,7 +6,13 @@ Given a book's text, illustrations, and narration audio, this system produces pa
 
 ## Example: The Tale of Peter Rabbit
 
-The repo includes *The Tale of Peter Rabbit* by Beatrix Potter (1902) as a complete working example. All source material is public domain.
+The repo uses *The Tale of Peter Rabbit* by Beatrix Potter (1902) as a complete working example. The source material (text and audio) is not checked in — fetch it with:
+
+```bash
+python scripts/fetch_prb.py
+```
+
+This downloads the text from Project Gutenberg and the audio from Internet Archive into `books/PRB/source/`. All source material is public domain.
 
 | Asset | Source |
 |---|---|

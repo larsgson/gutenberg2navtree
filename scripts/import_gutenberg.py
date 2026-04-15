@@ -208,6 +208,18 @@ def main():
         elif b["type"] == "heading" and args.keep_headings:
             blocks.append({"type": "text", "text": b["text"]})
 
+    # Merge consecutive text paragraphs when the first ends with an em-dash
+    # (Gutenberg sometimes splits a sentence across <p> tags for visual layout)
+    merged = []
+    for b in blocks:
+        if (b["type"] == "text" and merged and merged[-1]["type"] == "text"
+                and merged[-1]["text"].endswith("\u2014")):
+            merged[-1] = {"type": "text",
+                          "text": merged[-1]["text"] + b["text"]}
+        else:
+            merged.append(b)
+    blocks = merged
+
     text_count = sum(1 for b in blocks if b["type"] == "text")
     image_count = sum(1 for b in blocks if b["type"] == "image")
     print(f"Found {text_count} paragraphs, {image_count} images")
